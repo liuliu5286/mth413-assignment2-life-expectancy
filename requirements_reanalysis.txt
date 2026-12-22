@@ -1,0 +1,5 @@
+# Exact environment used for 03_revision_robustness.py (Python 3.12, Windows x64)
+numpy==2.3.5
+pandas==3.0.1
+openpyxl==3.1.5
+Pillow==12.3.0

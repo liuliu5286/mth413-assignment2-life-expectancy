@@ -1,0 +1,136 @@
+{
+  "sample": {
+    "n": 593,
+    "countries": 139,
+    "years": [
+      2000,
+      2005,
+      2010,
+      2015,
+      2020
+    ]
+  },
+  "canonical_variable_names": {
+    "school": "school_years",
+    "u5mr": "u5_mortality"
+  },
+  "specifications": {
+    "M1": {
+      "formula": "Y ~ log_gdp + school + u5mr + log_pop",
+      "se": "nonrobust",
+      "description": "Baseline: four continuous regressors",
+      "r2": 0.8752
+    },
+    "M2": {
+      "formula": "Y ~ log_gdp + school + u5mr + log_pop + C(Year)",
+      "se": "nonrobust",
+      "description": "Adds year fixed effects",
+      "r2": 0.8756
+    },
+    "M3": {
+      "formula": "Y ~ log_gdp + school + u5mr + log_pop + C(Year) + C(region)",
+      "se": "nonrobust",
+      "description": "PREFERRED: adds region fixed effects",
+      "r2": 0.8852
+    },
+    "M3-HC3": {
+      "formula": "Y ~ log_gdp + school + u5mr + log_pop + C(Year) + C(region)",
+      "se": "HC3",
+      "description": "M3 with heteroskedasticity-robust SE",
+      "r2": 0.8852
+    },
+    "M3-clu": {
+      "formula": "Y ~ log_gdp + school + u5mr + log_pop + C(Year) + C(region)",
+      "se": "cluster",
+      "description": "M3 with SE clustered by country",
+      "r2": 0.8852
+    },
+    "M4": {
+      "formula": "Y ~ log_gdp + school + u5mr + log_pop + C(Code)",
+      "se": "cluster",
+      "description": "Country fixed effects, clustered SE",
+      "r2": 0.9832
+    },
+    "M5": {
+      "formula": "Y ~ log_gdp + school + u5mr + log_pop + C(Year) + C(region) + log_gdp:school",
+      "se": "cluster",
+      "description": "M3 + income x schooling interaction",
+      "r2": 0.9046
+    }
+  },
+  "preferred_model": "M3 (point estimates) with M3-clu standard errors for inference",
+  "diagnostics": {
+    "RESET_F": 166.05,
+    "RESET_p": "<0.001",
+    "BP_LM": 75.74,
+    "BP_p": "<0.001",
+    "JB": 289.82,
+    "JB_p": "<0.001",
+    "Shapiro_W": 0.9438,
+    "Shapiro_p": "<0.001",
+    "Durbin_Watson": 0.642,
+    "n_cook_flagged": 34,
+    "cook_cutoff": 0.0067,
+    "n_leverage_flagged": 25,
+    "leverage_cutoff": 0.0472,
+    "max_vif_core": 4.15,
+    "resid_skew": -1.012,
+    "resid_kurtosis": 2.762
+  },
+  "key_effects": [
+    {
+      "Term": "log GDP per capita",
+      "Coefficient": 3.2924,
+      "SE_conventional": 0.2325,
+      "SE_clustered": 0.4286,
+      "CI_low_clustered": 2.4524,
+      "CI_high_clustered": 4.1325,
+      "p_clustered": 1.5726220396532904e-14,
+      "Interpretation_unit": "per 1-unit increase in log GDP (a doubling of income = +0.693)"
+    },
+    {
+      "Term": "Years of schooling",
+      "Coefficient": -0.3672,
+      "SE_conventional": 0.0932,
+      "SE_clustered": 0.1766,
+      "CI_low_clustered": -0.7134,
+      "CI_high_clustered": -0.021,
+      "p_clustered": 0.03763470642625098,
+      "Interpretation_unit": "per additional year of schooling"
+    },
+    {
+      "Term": "Under-five mortality",
+      "Coefficient": -1.207,
+      "SE_conventional": 0.0653,
+      "SE_clustered": 0.1413,
+      "CI_low_clustered": -1.484,
+      "CI_high_clustered": -0.93,
+      "p_clustered": 1.3392622272245452e-17,
+      "Interpretation_unit": "per additional death per 100 live births"
+    },
+    {
+      "Term": "Log population",
+      "Coefficient": 0.2982,
+      "SE_conventional": 0.0828,
+      "SE_clustered": 0.1873,
+      "CI_low_clustered": -0.0689,
+      "CI_high_clustered": 0.6653,
+      "p_clustered": 0.11134239623819257,
+      "Interpretation_unit": "per 1-unit increase in log headcount"
+    }
+  ],
+  "derived": {
+    "doubling_income_years": 2.282,
+    "u5mr_one_sd_years": -4.823,
+    "school_M3": -0.367,
+    "school_M4": 0.432,
+    "school_M5": -5.14,
+    "interaction_M5": 0.507,
+    "R2_M3": 0.8852,
+    "R2_M5": 0.9046,
+    "year_joint_F": 1.966,
+    "year_joint_p": 0.0982,
+    "se_inflation_pct": 89.5
+  },
+  "handoff_note": "Point estimates from M3; inference from M3-clu (139 country clusters). Education sign flips between M3 (between-country) and M4 (within-country) - this is a finding, not an error. Do not describe associations as causal."
+}

@@ -1,0 +1,18 @@
+# Python and local runtime artefacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Regenerable baseline outputs (curated provenance copies remain in baseline_outputs/)
+outputs/
+tables/
+diagnostics_figures/
+methods_technical_notes.md
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
